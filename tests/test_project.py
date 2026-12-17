@@ -20,6 +20,12 @@ class Project(unittest.TestCase):
             self.assertNotIn("Email", sinks)
             self.assertNotIn(5, [m["source"]["ordinal"] for m in s["translator"]["mappings"]])
 
+    def test_every_sink_column_has_a_parquet_type(self):
+        # Without physicalType, Data Factory silently writes every Parquet column as a string.
+        for s in self.sources:
+            for m in s["translator"]["mappings"]:
+                self.assertIn("physicalType", m["sink"])
+
     def test_pipeline_datasets_exist_in_bicep(self):
         bicep = (ROOT / "infra/main.bicep").read_text()
         used = set(re.findall(r'"referenceName": "(ds_\w+)"', json.dumps(self.pipeline)))

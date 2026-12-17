@@ -28,7 +28,7 @@ for NAME in $(jq -r '.[] | select(.enabled) | .name' config/sources.json); do
   URL=$(jq -r --arg n "$NAME" '.[] | select(.name==$n) | .relative_url' config/sources.json)
   EXPECTED=$(curl -fsSL "https://raw.githubusercontent.com/$URL" | python3 -c 'import csv,sys; print(sum(1 for r in csv.reader(sys.stdin) if r))')
   az storage blob download --account-name "$STORAGE" --container-name audit --name "$RUN/$NAME.json" \
-    --file "$TMP/$NAME.json" --auth-mode login --only-show-errors --output none
+    --file "$TMP/$NAME.json" --auth-mode login --no-progress --only-show-errors --output none
   GOT=$(jq .rows_to_silver "$TMP/$NAME.json")
   if [ "$GOT" = "$EXPECTED" ]; then R=OK; else R=MISMATCH; BAD=1; fi
   printf '%-12s %10s %10s  %s\n' "$NAME" "$EXPECTED" "$GOT" "$R"

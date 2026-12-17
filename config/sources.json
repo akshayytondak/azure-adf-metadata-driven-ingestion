@@ -14,7 +14,8 @@
           },
           "sink": {
             "name": "SalesOrderNumber",
-            "type": "String"
+            "type": "String",
+            "physicalType": "UTF8"
           }
         },
         {
@@ -24,7 +25,8 @@
           },
           "sink": {
             "name": "SalesOrderLineNumber",
-            "type": "Int32"
+            "type": "Int32",
+            "physicalType": "INT_32"
           }
         },
         {
@@ -34,7 +36,8 @@
           },
           "sink": {
             "name": "OrderDate",
-            "type": "DateTime"
+            "type": "DateTime",
+            "physicalType": "INT_96"
           }
         },
         {
@@ -44,7 +47,8 @@
           },
           "sink": {
             "name": "CustomerName",
-            "type": "String"
+            "type": "String",
+            "physicalType": "UTF8"
           }
         },
         {
@@ -54,7 +58,8 @@
           },
           "sink": {
             "name": "Item",
-            "type": "String"
+            "type": "String",
+            "physicalType": "UTF8"
           }
         },
         {
@@ -64,7 +69,8 @@
           },
           "sink": {
             "name": "Quantity",
-            "type": "Int32"
+            "type": "Int32",
+            "physicalType": "INT_32"
           }
         },
         {
@@ -74,7 +80,8 @@
           },
           "sink": {
             "name": "UnitPrice",
-            "type": "Double"
+            "type": "Double",
+            "physicalType": "DOUBLE"
           }
         },
         {
@@ -84,7 +91,8 @@
           },
           "sink": {
             "name": "Tax",
-            "type": "Double"
+            "type": "Double",
+            "physicalType": "DOUBLE"
           }
         }
       ],
@@ -110,7 +118,8 @@
           },
           "sink": {
             "name": "SalesOrderNumber",
-            "type": "String"
+            "type": "String",
+            "physicalType": "UTF8"
           }
         },
         {
@@ -120,7 +129,8 @@
           },
           "sink": {
             "name": "SalesOrderLineNumber",
-            "type": "Int32"
+            "type": "Int32",
+            "physicalType": "INT_32"
           }
         },
         {
@@ -130,7 +140,8 @@
           },
           "sink": {
             "name": "OrderDate",
-            "type": "DateTime"
+            "type": "DateTime",
+            "physicalType": "INT_96"
           }
         },
         {
@@ -140,7 +151,8 @@
           },
           "sink": {
             "name": "CustomerName",
-            "type": "String"
+            "type": "String",
+            "physicalType": "UTF8"
           }
         },
         {
@@ -150,7 +162,8 @@
           },
           "sink": {
             "name": "Item",
-            "type": "String"
+            "type": "String",
+            "physicalType": "UTF8"
           }
         },
         {
@@ -160,7 +173,8 @@
           },
           "sink": {
             "name": "Quantity",
-            "type": "Int32"
+            "type": "Int32",
+            "physicalType": "INT_32"
           }
         },
         {
@@ -170,7 +184,8 @@
           },
           "sink": {
             "name": "UnitPrice",
-            "type": "Double"
+            "type": "Double",
+            "physicalType": "DOUBLE"
           }
         },
         {
@@ -180,7 +195,8 @@
           },
           "sink": {
             "name": "Tax",
-            "type": "Double"
+            "type": "Double",
+            "physicalType": "DOUBLE"
           }
         }
       ],
@@ -206,7 +222,8 @@
           },
           "sink": {
             "name": "SalesOrderNumber",
-            "type": "String"
+            "type": "String",
+            "physicalType": "UTF8"
           }
         },
         {
@@ -216,7 +233,8 @@
           },
           "sink": {
             "name": "SalesOrderLineNumber",
-            "type": "Int32"
+            "type": "Int32",
+            "physicalType": "INT_32"
           }
         },
         {
@@ -226,7 +244,8 @@
           },
           "sink": {
             "name": "OrderDate",
-            "type": "DateTime"
+            "type": "DateTime",
+            "physicalType": "INT_96"
           }
         },
         {
@@ -236,7 +255,8 @@
           },
           "sink": {
             "name": "CustomerName",
-            "type": "String"
+            "type": "String",
+            "physicalType": "UTF8"
           }
         },
         {
@@ -246,7 +266,8 @@
           },
           "sink": {
             "name": "Item",
-            "type": "String"
+            "type": "String",
+            "physicalType": "UTF8"
           }
         },
         {
@@ -256,7 +277,8 @@
           },
           "sink": {
             "name": "Quantity",
-            "type": "Int32"
+            "type": "Int32",
+            "physicalType": "INT_32"
           }
         },
         {
@@ -266,7 +288,8 @@
           },
           "sink": {
             "name": "UnitPrice",
-            "type": "Double"
+            "type": "Double",
+            "physicalType": "DOUBLE"
           }
         },
         {
@@ -276,7 +299,8 @@
           },
           "sink": {
             "name": "Tax",
-            "type": "Double"
+            "type": "Double",
+            "physicalType": "DOUBLE"
           }
         }
       ],
