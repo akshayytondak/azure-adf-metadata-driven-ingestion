@@ -1,0 +1,5 @@
+.azure/
+*.env
+.env*
+__pycache__/
+infra/*.json

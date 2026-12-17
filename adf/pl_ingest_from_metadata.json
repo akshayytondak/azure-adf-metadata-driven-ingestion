@@ -1,0 +1,273 @@
+{
+  "description": "Reads config/sources.json and, for each enabled source: lands the raw file in bronze, writes typed Parquet to silver, records an audit file and fails if too few rows arrived.",
+  "activities": [
+    {
+      "name": "LookupSources",
+      "type": "Lookup",
+      "policy": {
+        "timeout": "0.00:10:00",
+        "retry": 2,
+        "retryIntervalInSeconds": 30
+      },
+      "typeProperties": {
+        "source": {
+          "type": "JsonSource",
+          "storeSettings": {
+            "type": "AzureBlobFSReadSettings",
+            "recursive": false
+          },
+          "formatSettings": {
+            "type": "JsonReadSettings"
+          }
+        },
+        "dataset": {
+          "referenceName": "ds_config_json",
+          "type": "DatasetReference"
+        },
+        "firstRowOnly": false
+      }
+    },
+    {
+      "name": "FilterEnabled",
+      "type": "Filter",
+      "dependsOn": [
+        {
+          "activity": "LookupSources",
+          "dependencyConditions": [
+            "Succeeded"
+          ]
+        }
+      ],
+      "typeProperties": {
+        "items": {
+          "value": "@activity('LookupSources').output.value",
+          "type": "Expression"
+        },
+        "condition": {
+          "value": "@equals(item().enabled, true)",
+          "type": "Expression"
+        }
+      }
+    },
+    {
+      "name": "ForEachSource",
+      "type": "ForEach",
+      "dependsOn": [
+        {
+          "activity": "FilterEnabled",
+          "dependencyConditions": [
+            "Succeeded"
+          ]
+        }
+      ],
+      "typeProperties": {
+        "items": {
+          "value": "@activity('FilterEnabled').output.value",
+          "type": "Expression"
+        },
+        "isSequential": false,
+        "batchCount": 4,
+        "activities": [
+          {
+            "name": "CopyToBronze",
+            "type": "Copy",
+            "policy": {
+              "timeout": "0.00:10:00",
+              "retry": 2,
+              "retryIntervalInSeconds": 30
+            },
+            "typeProperties": {
+              "source": {
+                "type": "BinarySource",
+                "storeSettings": {
+                  "type": "HttpReadSettings",
+                  "requestMethod": "GET"
+                }
+              },
+              "sink": {
+                "type": "BinarySink",
+                "storeSettings": {
+                  "type": "AzureBlobFSWriteSettings"
+                }
+              }
+            },
+            "inputs": [
+              {
+                "referenceName": "ds_http_binary",
+                "type": "DatasetReference",
+                "parameters": {
+                  "relativeUrl": {
+                    "value": "@item().relative_url",
+                    "type": "Expression"
+                  }
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "referenceName": "ds_bronze_binary",
+                "type": "DatasetReference",
+                "parameters": {
+                  "folder": {
+                    "value": "@concat(item().name, '/ingest_date=', formatDateTime(pipeline().TriggerTime, 'yyyy-MM-dd'))",
+                    "type": "Expression"
+                  },
+                  "file": {
+                    "value": "@concat(item().name, '.csv')",
+                    "type": "Expression"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "BronzeToSilver",
+            "type": "Copy",
+            "dependsOn": [
+              {
+                "activity": "CopyToBronze",
+                "dependencyConditions": [
+                  "Succeeded"
+                ]
+              }
+            ],
+            "policy": {
+              "timeout": "0.00:10:00",
+              "retry": 2,
+              "retryIntervalInSeconds": 30
+            },
+            "typeProperties": {
+              "source": {
+                "type": "DelimitedTextSource",
+                "storeSettings": {
+                  "type": "AzureBlobFSReadSettings",
+                  "recursive": false
+                },
+                "formatSettings": {
+                  "type": "DelimitedTextReadSettings"
+                }
+              },
+              "sink": {
+                "type": "ParquetSink",
+                "storeSettings": {
+                  "type": "AzureBlobFSWriteSettings"
+                },
+                "formatSettings": {
+                  "type": "ParquetWriteSettings"
+                }
+              },
+              "translator": {
+                "value": "@json(string(item().translator))",
+                "type": "Expression"
+              }
+            },
+            "inputs": [
+              {
+                "referenceName": "ds_bronze_csv",
+                "type": "DatasetReference",
+                "parameters": {
+                  "folder": {
+                    "value": "@concat(item().name, '/ingest_date=', formatDateTime(pipeline().TriggerTime, 'yyyy-MM-dd'))",
+                    "type": "Expression"
+                  },
+                  "file": {
+                    "value": "@concat(item().name, '.csv')",
+                    "type": "Expression"
+                  }
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "referenceName": "ds_silver_parquet",
+                "type": "DatasetReference",
+                "parameters": {
+                  "folder": {
+                    "value": "@concat(item().name, '/ingest_date=', formatDateTime(pipeline().TriggerTime, 'yyyy-MM-dd'))",
+                    "type": "Expression"
+                  },
+                  "file": {
+                    "value": "@concat(item().name, '.parquet')",
+                    "type": "Expression"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "WriteAudit",
+            "type": "WebActivity",
+            "dependsOn": [
+              {
+                "activity": "BronzeToSilver",
+                "dependencyConditions": [
+                  "Succeeded"
+                ]
+              }
+            ],
+            "policy": {
+              "timeout": "0.00:10:00",
+              "retry": 2,
+              "retryIntervalInSeconds": 30
+            },
+            "typeProperties": {
+              "method": "PUT",
+              "url": {
+                "value": "@concat('https://', pipeline().globalParameters.storageAccountName, '.blob.core.windows.net/audit/', pipeline().RunId, '/', item().name, '.json')",
+                "type": "Expression"
+              },
+              "headers": {
+                "x-ms-version": "2023-11-03",
+                "x-ms-blob-type": "BlockBlob",
+                "x-ms-date": {
+                  "value": "@formatDateTime(utcnow(), 'R')",
+                  "type": "Expression"
+                },
+                "Content-Type": "application/json"
+              },
+              "body": {
+                "value": "@concat('{\"source\":\"', item().name, '\",\"run_id\":\"', pipeline().RunId, '\",\"ingest_date\":\"', formatDateTime(pipeline().TriggerTime, 'yyyy-MM-dd'), '\",\"bytes_to_bronze\":', string(activity('CopyToBronze').output.dataWritten), ',\"rows_read\":', string(activity('BronzeToSilver').output.rowsRead), ',\"rows_to_silver\":', string(activity('BronzeToSilver').output.rowsCopied), ',\"min_rows\":', string(item().min_rows), '}')",
+                "type": "Expression"
+              },
+              "authentication": {
+                "type": "MSI",
+                "resource": "https://storage.azure.com/"
+              }
+            }
+          },
+          {
+            "name": "CheckRowCount",
+            "type": "IfCondition",
+            "dependsOn": [
+              {
+                "activity": "WriteAudit",
+                "dependencyConditions": [
+                  "Succeeded"
+                ]
+              }
+            ],
+            "typeProperties": {
+              "expression": {
+                "value": "@less(activity('BronzeToSilver').output.rowsCopied, item().min_rows)",
+                "type": "Expression"
+              },
+              "ifTrueActivities": [
+                {
+                  "name": "FailTooFewRows",
+                  "type": "Fail",
+                  "typeProperties": {
+                    "message": {
+                      "value": "@concat(item().name, ': expected at least ', string(item().min_rows), ' rows, got ', string(activity('BronzeToSilver').output.rowsCopied))",
+                      "type": "Expression"
+                    },
+                    "errorCode": "TOO_FEW_ROWS"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

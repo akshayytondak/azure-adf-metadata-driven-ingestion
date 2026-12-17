@@ -1,0 +1,290 @@
+[
+  {
+    "name": "sales_2019",
+    "enabled": true,
+    "relative_url": "akshayytondak/fabric-medallion-sample-data/main/2019.csv",
+    "min_rows": 1000,
+    "translator": {
+      "type": "TabularTranslator",
+      "mappings": [
+        {
+          "source": {
+            "type": "String",
+            "ordinal": 1
+          },
+          "sink": {
+            "name": "SalesOrderNumber",
+            "type": "String"
+          }
+        },
+        {
+          "source": {
+            "type": "String",
+            "ordinal": 2
+          },
+          "sink": {
+            "name": "SalesOrderLineNumber",
+            "type": "Int32"
+          }
+        },
+        {
+          "source": {
+            "type": "String",
+            "ordinal": 3
+          },
+          "sink": {
+            "name": "OrderDate",
+            "type": "DateTime"
+          }
+        },
+        {
+          "source": {
+            "type": "String",
+            "ordinal": 4
+          },
+          "sink": {
+            "name": "CustomerName",
+            "type": "String"
+          }
+        },
+        {
+          "source": {
+            "type": "String",
+            "ordinal": 6
+          },
+          "sink": {
+            "name": "Item",
+            "type": "String"
+          }
+        },
+        {
+          "source": {
+            "type": "String",
+            "ordinal": 7
+          },
+          "sink": {
+            "name": "Quantity",
+            "type": "Int32"
+          }
+        },
+        {
+          "source": {
+            "type": "String",
+            "ordinal": 8
+          },
+          "sink": {
+            "name": "UnitPrice",
+            "type": "Double"
+          }
+        },
+        {
+          "source": {
+            "type": "String",
+            "ordinal": 9
+          },
+          "sink": {
+            "name": "Tax",
+            "type": "Double"
+          }
+        }
+      ],
+      "typeConversion": true,
+      "typeConversionSettings": {
+        "allowDataTruncation": false,
+        "treatBooleanAsNumber": false
+      }
+    }
+  },
+  {
+    "name": "sales_2020",
+    "enabled": true,
+    "relative_url": "akshayytondak/fabric-medallion-sample-data/main/2020.csv",
+    "min_rows": 2500,
+    "translator": {
+      "type": "TabularTranslator",
+      "mappings": [
+        {
+          "source": {
+            "type": "String",
+            "ordinal": 1
+          },
+          "sink": {
+            "name": "SalesOrderNumber",
+            "type": "String"
+          }
+        },
+        {
+          "source": {
+            "type": "String",
+            "ordinal": 2
+          },
+          "sink": {
+            "name": "SalesOrderLineNumber",
+            "type": "Int32"
+          }
+        },
+        {
+          "source": {
+            "type": "String",
+            "ordinal": 3
+          },
+          "sink": {
+            "name": "OrderDate",
+            "type": "DateTime"
+          }
+        },
+        {
+          "source": {
+            "type": "String",
+            "ordinal": 4
+          },
+          "sink": {
+            "name": "CustomerName",
+            "type": "String"
+          }
+        },
+        {
+          "source": {
+            "type": "String",
+            "ordinal": 6
+          },
+          "sink": {
+            "name": "Item",
+            "type": "String"
+          }
+        },
+        {
+          "source": {
+            "type": "String",
+            "ordinal": 7
+          },
+          "sink": {
+            "name": "Quantity",
+            "type": "Int32"
+          }
+        },
+        {
+          "source": {
+            "type": "String",
+            "ordinal": 8
+          },
+          "sink": {
+            "name": "UnitPrice",
+            "type": "Double"
+          }
+        },
+        {
+          "source": {
+            "type": "String",
+            "ordinal": 9
+          },
+          "sink": {
+            "name": "Tax",
+            "type": "Double"
+          }
+        }
+      ],
+      "typeConversion": true,
+      "typeConversionSettings": {
+        "allowDataTruncation": false,
+        "treatBooleanAsNumber": false
+      }
+    }
+  },
+  {
+    "name": "sales_2021",
+    "enabled": true,
+    "relative_url": "akshayytondak/fabric-medallion-sample-data/main/2021.csv",
+    "min_rows": 28000,
+    "translator": {
+      "type": "TabularTranslator",
+      "mappings": [
+        {
+          "source": {
+            "type": "String",
+            "ordinal": 1
+          },
+          "sink": {
+            "name": "SalesOrderNumber",
+            "type": "String"
+          }
+        },
+        {
+          "source": {
+            "type": "String",
+            "ordinal": 2
+          },
+          "sink": {
+            "name": "SalesOrderLineNumber",
+            "type": "Int32"
+          }
+        },
+        {
+          "source": {
+            "type": "String",
+            "ordinal": 3
+          },
+          "sink": {
+            "name": "OrderDate",
+            "type": "DateTime"
+          }
+        },
+        {
+          "source": {
+            "type": "String",
+            "ordinal": 4
+          },
+          "sink": {
+            "name": "CustomerName",
+            "type": "String"
+          }
+        },
+        {
+          "source": {
+            "type": "String",
+            "ordinal": 6
+          },
+          "sink": {
+            "name": "Item",
+            "type": "String"
+          }
+        },
+        {
+          "source": {
+            "type": "String",
+            "ordinal": 7
+          },
+          "sink": {
+            "name": "Quantity",
+            "type": "Int32"
+          }
+        },
+        {
+          "source": {
+            "type": "String",
+            "ordinal": 8
+          },
+          "sink": {
+            "name": "UnitPrice",
+            "type": "Double"
+          }
+        },
+        {
+          "source": {
+            "type": "String",
+            "ordinal": 9
+          },
+          "sink": {
+            "name": "Tax",
+            "type": "Double"
+          }
+        }
+      ],
+      "typeConversion": true,
+      "typeConversionSettings": {
+        "allowDataTruncation": false,
+        "treatBooleanAsNumber": false
+      }
+    }
+  }
+]
